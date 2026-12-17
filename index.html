@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blaire Aura — Sound, Sculpted in Air</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS, DYNAMIC COLORWAY VARIABLES & SPRING EASINGS
+       ========================================================================== */
+    :root {
+      /* Base Surfaces */
+      --bg-canvas: #07080c;
+      --bg-elevated: #0e1018;
+      --bg-card: rgba(18, 21, 32, 0.68);
+      --bg-card-solid: #121520;
+      --border-glass: rgba(255, 255, 255, 0.1);
+      --border-bright: rgba(255, 255, 255, 0.22);
+
+      /* Typography */
+      --text-primary: #f8f9fc;
+      --text-secondary: #a1a8b8;
+      --text-muted: #687085;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Dynamic Headset Colorway Tokens (Default: Nebula Violet) */
+      --hw-primary: #8b5cf6;
+      --hw-secondary: #ec4899;
+      --hw-glow: rgba(139, 92, 246, 0.36);
+      --hw-shell-top: #3b2d63;
+      --hw-shell-bot: #19132b;
+      --hw-band-light: #c4b5fd;
+      --hw-band-dark: #5b21b6;
+      --hw-cushion: #231c38;
+      --hw-ring: #e879f9;
+
+      /* Bubbly Spring Physics Easings */
+      --spring-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --spring-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --radius-pill: 9999px;
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 50% 0%, var(--hw-glow) 0%, transparent 52%),
+        radial-gradient(circle at 85% 35%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
+        linear-gradient(180deg, #07080c 0%, #0b0d14 55%, #07080c 100%);
+      min-height: 100vh;
+      line-height: 1.5;
+      transition: background 0.6s var(--spring-smooth);
+      overflow-x: hidden;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ==========================================================================
+       2. TOP SCROLL PROGRESS BAR & FLOATING BUBBLY PILL NAVBAR
+       ========================================================================== */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--hw-primary), var(--hw-secondary), #38bdf8);
+      z-index: 300;
+      border-radius: 0 99px 99px 0;
+      box-shadow: 0 0 12px var(--hw-primary);
+      transition: width 80ms linear;
+    }
+
+    .nav-wrapper {
+      position: fixed;
+      top: 18px;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+      pointer-events: none;
+    }
+
+    .floating-nav {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 10px 14px 10px 22px;
+      background: rgba(16, 19, 29, 0.72);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-pill);
+      box-shadow:
+        0 20px 40px -12px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      max-width: 820px;
+      width: 100%;
+      transition: transform 0.35s var(--spring-bounce), border-color 0.3s ease;
+    }
+
+    .floating-nav:hover {
+      border-color: var(--border-bright);
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-orb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffffff, var(--hw-primary) 55%, var(--hw-secondary));
+      box-shadow: 0 0 16px var(--hw-glow);
+      transition: transform 0.4s var(--spring-bounce), background 0.5s ease;
+    }
+
+    .brand-logo:hover .brand-orb {
+      transform: scale(1.18) rotate(25deg);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.2s ease, transform 0.25s var(--spring-bounce);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+      transform: translateY(-1px);
+    }
+
+    .pill-cta {
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
+      color: #07080c;
+      font-weight: 700;
+      font-size: 13.5px;
+      letter-spacing: -0.01em;
+      box-shadow: 0 6px 20px rgba(255, 255, 255, 0.2);
+      transition: transform 0.35s var(--spring-bounce), box-shadow 0.3s ease;
+    }
+
+    .pill-cta:hover {
+      transform: scale(1.06) translateY(-1px);
+      box-shadow: 0 10px 26px rgba(255, 255, 255, 0.3);
+    }
+
+    .pill-cta:active {
+      transform: scale(0.96);
+    }
+
+    /* ==========================================================================
+       3. FLOATING AMBIENT ACOUSTIC BUBBLES (PARALLAX ORBS)
+       ========================================================================== */
+    .bubble-field {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .acoustic-orb {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.16), var(--hw-glow) 60%, transparent 78%);
+      filter: blur(2px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      animation: floatBubble 9s ease-in-out infinite alternate;
+      transition: background 0.6s ease;
+    }
+
+    .orb-1 { width: 140px; height: 140px; top: 14%; left: 6%; animation-duration: 10s; }
+    .orb-2 { width: 90px; height: 90px; top: 28%; right: 8%; animation-duration: 7.5s; animation-delay: -2s; }
+    .orb-3 { width: 180px; height: 180px; bottom: 18%; left: 4%; animation-duration: 12s; animation-delay: -4s; }
+    .orb-4 { width: 70px; height: 70px; top: 62%; right: 12%; animation-duration: 8s; animation-delay: -1s; }
+
+    @keyframes floatBubble {
+      0% { transform: translateY(0px) scale(1); }
+      100% { transform: translateY(-28px) scale(1.06); }
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION & INTERACTIVE HEADSET STAGE
+       ========================================================================== */
+    .hero {
+      padding: 138px 0 84px;
+      text-align: center;
+      position: relative;
+    }
+
+    .release-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 16px 7px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-glass);
+      backdrop-filter: blur(12px);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      transition: transform 0.35s var(--spring-bounce);
+    }
+
+    .release-pill:hover {
+      transform: scale(1.04);
+    }
+
+    .release-badge {
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--hw-primary), var(--hw-secondary));
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .hero-headline {
+      font-size: clamp(2.8rem, 6.8vw, 5.4rem);
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 1.03;
+      max-width: 900px;
+      min-height: 180px;
+      margin: 0 auto 20px;
+      background: linear-gradient(180deg, #ffffff 30%, #b4bcd0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: clamp(1.05rem, 1.8vw, 1.28rem);
+      color: var(--text-secondary);
+      max-width: 620px;
+      margin: 0 auto 40px;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    /* Interactive Headset Stage */
+    .headset-stage {
+      position: relative;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 36px 24px 32px;
+      border-radius: 36px;
+      background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.06), rgba(14, 16, 24, 0.65) 70%);
+      border: 1px solid var(--border-glass);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow:
+        0 40px 90px -20px rgba(0, 0, 0, 0.8),
+        0 0 80px -15px var(--hw-glow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: box-shadow 0.6s ease;
+    }
+
+    .stage-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .finish-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-glass);
+    }
+
+    .finish-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--hw-primary);
+      box-shadow: 0 0 10px var(--hw-primary);
+    }
+
+    .explode-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border-glass);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: all 0.35s var(--spring-bounce);
+    }
+
+    .explode-toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.13);
+      transform: scale(1.04);
+    }
+
+    .explode-toggle-btn.active {
+      background: linear-gradient(135deg, var(--hw-primary), var(--hw-secondary));
+      border-color: transparent;
+      box-shadow: 0 8px 24px var(--hw-glow);
+    }
+
+    /* Headset SVG Container with 3D Tilt & Levitation */
+    .headset-canvas-wrap {
+      position: relative;
+      height: 390px;
+      display: grid;
+      place-items: center;
+      perspective: 1100px;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .headset-canvas-wrap:active {
+      cursor: grabbing;
+    }
+
+    .headset-aura-ring {
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--hw-primary), var(--hw-secondary), #38bdf8, var(--hw-primary));
+      filter: blur(42px);
+      opacity: 0.42;
+      animation: spinAura 14s linear infinite;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    @keyframes spinAura {
+      to { transform: rotate(360deg); }
+    }
+
+    .headset-svg {
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+      overflow: visible;
+      filter: drop-shadow(0 28px 36px rgba(0, 0, 0, 0.75));
+      transition: transform 0.25s var(--spring-smooth);
+      animation: gentleFloat 5.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes gentleFloat {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-10px); }
+    }
+
+    /* Exploded Acoustic Layers Transitions */
+    .hw-layer {
+      transition: transform 0.65s var(--spring-bounce), opacity 0.45s ease;
+    }
+
+    .headset-stage.exploded .layer-left-cushion { transform: translateX(-54px); }
+    .headset-stage.exploded .layer-left-driver  { transform: translateX(-26px); }
+    .headset-stage.exploded .layer-left-shell   { transform: translateX(12px); }
+
+    .headset-stage.exploded .layer-right-cushion { transform: translateX(54px); }
+    .headset-stage.exploded .layer-right-driver  { transform: translateX(26px); }
+    .headset-stage.exploded .layer-right-shell   { transform: translateX(-12px); }
+
+    /* Exploded Callout Badges */
+    .callout-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: all 0.5s var(--spring-bounce);
+    }
+
+    .headset-stage.exploded .callout-pills {
+      max-height: 120px;
+      opacity: 1;
+      margin-bottom: 18px;
+    }
+
+    .callout-chip {
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-bright);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Bubbly Colorway Swatch Dock */
+    .swatch-dock {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(8, 9, 14, 0.72);
+      border: 1px solid var(--border-glass);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .swatch-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      position: relative;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      transition: transform 0.4s var(--spring-bounce), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .swatch-btn:hover {
+      transform: scale(1.22);
+    }
+
+    .swatch-btn.active {
+      transform: scale(1.25);
+      border-color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.16), 0 8px 20px var(--hw-glow);
+    }
+
+    /* ==========================================================================
+       5. BENTO GRID SHOWCASE & INTERACTIVE LABS
+       ========================================================================== */
+    .section {
+      padding: 96px 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-intro {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 56px;
+    }
+
+    .eyebrow-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-glass);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--hw-band-light);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4.2vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .section-desc {
+      font-size: 16.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 22px;
+    }
+
+    .bento-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(22, 26, 39, 0.78) 0%, rgba(12, 14, 22, 0.92) 100%);
+      border: 1px solid var(--border-glass);
+      border-radius: 30px;
+      padding: 30px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow:
+        0 24px 48px -14px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      transition: transform 0.4s var(--spring-bounce), border-color 0.3s ease;
+    }
+
+    .bento-card:hover {
+      border-color: var(--border-bright);
+      transform: translateY(-4px);
+    }
+
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+
+    .card-top {
+      margin-bottom: 22px;
+    }
+
+    .card-header-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .card-sub {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* ------------------------------------------------------------------------
+       DEMO 1: ANC & TRANSPARENCY WAVEFORM LAB
+       ------------------------------------------------------------------------ */
+    .anc-lab {
+      background: rgba(7, 8, 12, 0.6);
+      border: 1px solid var(--border-glass);
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .pill-segmented {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-glass);
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.35s var(--spring-bounce);
+    }
+
+    .seg-btn.active {
+      background: linear-gradient(135deg, var(--hw-primary), var(--hw-secondary));
+      color: #ffffff;
+      box-shadow: 0 4px 14px var(--hw-glow);
+    }
+
+    .wave-display {
+      position: relative;
+      height: 135px;
+      border-radius: 16px;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.03), transparent 75%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .db-readout {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(18, 21, 32, 0.85);
+      border: 1px solid var(--border-glass);
+      color: var(--hw-band-light);
+    }
+
+    .anc-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .bubbly-range {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.1);
+      outline: none;
+    }
+
+    .bubbly-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid var(--hw-primary);
+      box-shadow: 0 4px 14px var(--hw-glow);
+      cursor: pointer;
+      transition: transform 0.25s var(--spring-bounce);
+    }
+
+    .bubbly-range::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+
+    /* ------------------------------------------------------------------------
+       DEMO 2: SPATIAL AUDIO & HEAD-TRACKING RADAR
+       ------------------------------------------------------------------------ */
+    .spatial-radar {
+      position: relative;
+      height: 250px;
+      border-radius: 22px;
+      background: radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.14) 0%, rgba(7, 8, 12, 0.85) 75%);
+      border: 1px solid var(--border-glass);
+      overflow: hidden;
+      cursor: crosshair;
+      user-select: none;
+    }
+
+    .radar-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+    }
+
+    .sound-node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(22, 26, 39, 0.9);
+      border: 1px solid var(--border-bright);
+      font-size: 11.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      pointer-events: none;
+      transition: transform 0.25s var(--spring-bounce), box-shadow 0.25s ease;
+    }
+
+    .listener-puck {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 44px;
+      height: 44px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--hw-primary), var(--hw-secondary));
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 24px var(--hw-glow);
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      transition: left 0.22s var(--spring-bounce), top 0.22s var(--spring-bounce);
+    }
+
+    .spatial-hint {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      background: rgba(7, 8, 12, 0.78);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* ------------------------------------------------------------------------
+       DEMO 3: CUSTOM EQ & TACTILE ACOUSTIC CURVE
+       ------------------------------------------------------------------------ */
+    .eq-box {
+      background: rgba(7, 8, 12, 0.6);
+      border: 1px solid var(--border-glass);
+      border-radius: 22px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .eq-svg {
+      width: 100%;
+      height: 115px;
+      overflow: visible;
+    }
+
+    .eq-path {
+      transition: d 0.5s var(--spring-bounce);
+    }
+
+    .eq-bands {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+
+    .eq-band-pill {
+      padding: 8px 6px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-glass);
+      font-size: 11.5px;
+    }
+
+    .eq-band-pill strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--hw-band-light);
+      margin-top: 2px;
+    }
+
+    /* ------------------------------------------------------------------------
+       DEMO 4: 48-HOUR HYPERCHARGE LIQUID BATTERY CAPSULE
+       ------------------------------------------------------------------------ */
+    .battery-lab {
+      background: rgba(7, 8, 12, 0.6);
+      border: 1px solid var(--border-glass);
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .battery-capsule {
+      position: relative;
+      height: 64px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid var(--border-bright);
+      padding: 5px;
+      overflow: hidden;
+    }
+
+    .battery-liquid {
+      height: 100%;
+      width: 32%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--hw-primary), var(--hw-secondary), #34d399);
+      box-shadow: 0 0 24px var(--hw-glow);
+      transition: width 0.8s var(--spring-bounce);
+      position: relative;
+    }
+
+    .battery-overlay-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      font-weight: 700;
+      font-size: 15px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+    }
+
+    .charge-btn {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--hw-primary), var(--hw-secondary));
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 26px var(--hw-glow);
+      transition: transform 0.35s var(--spring-bounce), filter 0.2s ease;
+    }
+
+    .charge-btn:hover {
+      transform: scale(1.03);
+      filter: brightness(1.08);
+    }
+
+    .charge-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* ==========================================================================
+       6. INTERACTIVE CONFIGURATOR & TECH SPECS SECTION
+       ========================================================================== */
+    .config-card {
+      border-radius: 34px;
+      padding: 44px;
+      background: linear-gradient(145deg, rgba(22, 26, 39, 0.85), rgba(10, 12, 18, 0.96));
+      border: 1px solid var(--border-bright);
+      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.75);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .spec-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 22px 0 28px;
+    }
+
+    .spec-pill {
+      padding: 8px 15px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-glass);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .spec-pill strong {
+      color: var(--text-primary);
+    }
+
+    .engrave-input {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(7, 8, 12, 0.75);
+      border: 1px solid var(--border-bright);
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 16px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .engrave-input:focus {
+      border-color: var(--hw-primary);
+      box-shadow: 0 0 0 4px var(--hw-glow);
+    }
+
+    .summary-box {
+      padding: 28px;
+      border-radius: 26px;
+      background: rgba(7, 8, 12, 0.72);
+      border: 1px solid var(--border-glass);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .engraving-preview {
+      padding: 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+      border: 1px dashed var(--border-bright);
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--hw-band-light);
+    }
+
+    /* ==========================================================================
+       7. TOAST & SCROLL REVEAL UTILITIES
+       ========================================================================== */
+    .toast-stack {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 400;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast-pill {
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(18, 21, 32, 0.92);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--hw-primary);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      animation: popIn 0.35s var(--spring-bounce);
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(14px) scale(0.9); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px) scale(0.98);
+      transition:
+        opacity 0.75s var(--spring-smooth),
+        transform 0.75s var(--spring-bounce);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    footer {
+      border-top: 1px solid var(--border-glass);
+      padding: 44px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    /* ==========================================================================
+       8. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    /* ==========================================================================
+       8. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .span-7, .span-5 {
+        grid-column: span 12;
+      }
+      .config-card {
+        grid-template-columns: 1fr;
+        padding: 28px;
+      }
+      .headset-canvas-wrap {
+        height: 310px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+      .floating-nav {
+        gap: 12px;
+        padding: 8px 10px 8px 16px;
+      }
+      .hero-headline{
+        font-size: 2rem, 6vw, 4rem;
+      }
+      .nav-links {
+        display: none;
+      }
+      .pill-cta {
+        padding: 8px 14px;
+        font-size: 12.5px;
+        white-space: nowrap;
+      }
+      .hero {
+        padding: 108px 0 56px;
+      }
+      .hero-sub {
+        margin-bottom: 28px;
+      }
+      .headset-stage {
+        padding: 22px 16px 24px;
+        border-radius: 26px;
+      }
+      .stage-topbar {
+        justify-content: center;
+      }
+      .headset-canvas-wrap {
+        height: 230px;
+      }
+      .headset-aura-ring {
+        width: 210px;
+        height: 210px;
+      }
+      .headset-stage.exploded .layer-left-cushion { transform: translateX(-28px); }
+      .headset-stage.exploded .layer-left-driver  { transform: translateX(-14px); }
+      .headset-stage.exploded .layer-left-shell   { transform: translateX(6px); }
+      .headset-stage.exploded .layer-right-cushion { transform: translateX(28px); }
+      .headset-stage.exploded .layer-right-driver  { transform: translateX(14px); }
+      .headset-stage.exploded .layer-right-shell   { transform: translateX(-6px); }
+      .swatch-dock {
+        gap: 12px;
+        padding: 8px 14px;
+      }
+      .swatch-btn {
+        width: 30px;
+        height: 30px;
+      }
+      .section {
+        padding: 64px 0;
+      }
+      .section-intro {
+        margin-bottom: 36px;
+      }
+      .bento-card {
+        padding: 20px;
+        border-radius: 24px;
+      }
+      .anc-lab,
+      .eq-box,
+      .battery-lab {
+        padding: 16px;
+      }
+      .anc-slider-row {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .bubbly-range {
+        order: -1;
+        width: 100%;
+        flex: 1 0 100%;
+      }
+      .eq-bands {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .battery-capsule {
+        height: 56px;
+      }
+      .battery-overlay-text {
+        padding: 0 14px;
+        font-size: 13px;
+      }
+      .config-card {
+        padding: 22px 18px;
+        border-radius: 26px;
+        gap: 24px;
+      }
+      .summary-box {
+        padding: 20px;
+        border-radius: 20px;
+      }
+      .summary-box > div {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .toast-stack {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Floating Ambient Acoustic Bubbles -->
+  <div class="bubble-field" aria-hidden="true">
+    <div class="acoustic-orb orb-1"></div>
+    <div class="acoustic-orb orb-2"></div>
+    <div class="acoustic-orb orb-3"></div>
+    <div class="acoustic-orb orb-4"></div>
+  </div>
+
+  <!-- ========================================================================
+       FLOATING BUBBLY PILL NAVBAR
+       ======================================================================== -->
+  <div class="nav-wrapper">
+    <nav class="floating-nav" aria-label="Primary Navigation">
+      <a href="#" class="brand-logo">
+        <span class="brand-orb" aria-hidden="true"></span>
+        <span>Blaire</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#showcase">Aura 2</a>
+        <a href="#acoustics">Acoustic Lab</a>
+        <a href="#spatial">Spatial Audio</a>
+        <a href="#configure">Specs</a>
+      </div>
+
+      <a href="#configure" class="pill-cta">Pre-Order $349</a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- ======================================================================
+         HERO HARDWARE SHOWCASE & INTERACTIVE COLORWAY / EXPLODED STAGE
+         ====================================================================== -->
+    <section class="hero" id="showcase">
+      <div class="container">
+        <div class="release-pill reveal">
+          <span class="release-badge">Just Released</span>
+          <span>Blaire Aura 2 · With H2 Acoustic Silicon</span>
+        </div>
+
+        <h1 class="hero-headline reveal">
+          Sound, sculpted in<br />weightless air.
+        </h1>
+
+        <p class="hero-sub reveal">
+          Meet Blaire Aura 2. Custom 40mm Beryllium drivers wrapped in cloud-soft acoustic memory foam. Tap a finish or inspect the internal architecture below.
+        </p>
+
+        <!-- Interactive Headset Visualizer Stage -->
+        <div class="headset-stage reveal" id="headsetStage">
+          <div class="stage-topbar">
+            <div class="finish-label">
+              <span class="finish-dot"></span>
+              <span>Finish: <strong id="activeFinishName" style="color:#fff;">Nebula Violet</strong></span>
+            </div>
+
+            <button type="button" class="explode-toggle-btn" id="explodeBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+              <span id="explodeBtnLabel">Explode Acoustic Layers</span>
+            </button>
+          </div>
+
+          <!-- Interactive 3D-Tilt & Explodable SVG Headset -->
+          <div class="headset-canvas-wrap" id="headsetTiltZone" title="Move cursor to tilt headset">
+            <div class="headset-aura-ring" aria-hidden="true"></div>
+
+            <svg class="headset-svg" id="headsetSvg" viewBox="0 0 600 440" role="img" aria-label="Blaire Aura 2 Wireless Headset">
+              <defs>
+                <!-- Dynamic Headband Gradient -->
+                <linearGradient id="bandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" id="stopBand1" stop-color="#5b21b6" />
+                  <stop offset="50%" id="stopBand2" stop-color="#c4b5fd" />
+                  <stop offset="100%" id="stopBand3" stop-color="#5b21b6" />
+                </linearGradient>
+
+                <!-- Dynamic Earcup Outer Shell Gradient -->
+                <linearGradient id="shellGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" id="stopShellTop" stop-color="#3b2d63" />
+                  <stop offset="100%" id="stopShellBot" stop-color="#19132b" />
+                </linearGradient>
+
+                <!-- Glowing Acoustic Ring Gradient -->
+                <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" id="stopRing1" stop-color="#8b5cf6" />
+                  <stop offset="100%" id="stopRing2" stop-color="#ec4899" />
+                </linearGradient>
+
+                <!-- Beryllium Driver Metallic Sheen -->
+                <radialGradient id="driverGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#f8fafc" />
+                  <stop offset="55%" stop-color="#94a3b8" />
+                  <stop offset="100%" stop-color="#1e293b" />
+                </radialGradient>
+              </defs>
+
+              <!-- Brushed Metallic Arch Headband -->
+              <path
+                d="M 135 235 C 135 72, 465 72, 465 235"
+                fill="none"
+                stroke="url(#bandGrad)"
+                stroke-width="24"
+                stroke-linecap="round"
+              />
+              <!-- Soft Top Headband Cushion -->
+              <path
+                d="M 195 112 C 255 82, 345 82, 405 112"
+                fill="none"
+                id="headCushion"
+                stroke="#231c38"
+                stroke-width="14"
+                stroke-linecap="round"
+              />
+
+              <!-- Telescoping Yoke Stems -->
+              <rect x="126" y="215" width="14" height="58" rx="7" fill="#94a3b8" />
+              <rect x="460" y="215" width="14" height="58" rx="7" fill="#94a3b8" />
+
+              <!-- ================= LEFT EARCUP ASSEMBLY ================= -->
+              <!-- Layer 1: Outer Sculpted Shell -->
+              <g class="hw-layer layer-left-shell">
+                <rect x="92" y="232" width="66" height="136" rx="33" fill="url(#shellGrad)" stroke="rgba(255,255,255,0.22)" stroke-width="2" />
+                <!-- Glowing Acoustic Halo Ring -->
+                <rect x="103" y="252" width="12" height="96" rx="6" fill="url(#ringGrad)" />
+              </g>
+
+              <!-- Layer 2: 40mm Beryllium Driver (Revealed when Exploded) -->
+              <g class="hw-layer layer-left-driver">
+                <ellipse cx="154" cy="300" rx="14" ry="48" fill="url(#driverGrad)" stroke="#cbd5e1" stroke-width="1.5" />
+                <ellipse cx="154" cy="300" rx="6" ry="20" fill="url(#ringGrad)" />
+              </g>
+
+              <!-- Layer 3: Cloud Memory Foam Cushion -->
+              <g class="hw-layer layer-left-cushion">
+                <rect id="leftCushionRect" x="156" y="226" width="38" height="148" rx="19" fill="#231c38" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
+              </g>
+
+              <!-- ================= RIGHT EARCUP ASSEMBLY ================= -->
+              <!-- Layer 1: Outer Sculpted Shell -->
+              <g class="hw-layer layer-right-shell">
+                <rect x="442" y="232" width="66" height="136" rx="33" fill="url(#shellGrad)" stroke="rgba(255,255,255,0.22)" stroke-width="2" />
+                <!-- Glowing Acoustic Halo Ring -->
+                <rect x="485" y="252" width="12" height="96" rx="6" fill="url(#ringGrad)" />
+              </g>
+
+              <!-- Layer 2: 40mm Beryllium Driver (Revealed when Exploded) -->
+              <g class="hw-layer layer-right-driver">
+                <ellipse cx="446" cy="300" rx="14" ry="48" fill="url(#driverGrad)" stroke="#cbd5e1" stroke-width="1.5" />
+                <ellipse cx="446" cy="300" rx="6" ry="20" fill="url(#ringGrad)" />
+              </g>
+
+              <!-- Layer 3: Cloud Memory Foam Cushion -->
+              <g class="hw-layer layer-right-cushion">
+                <rect id="rightCushionRect" x="406" y="226" width="38" height="148" rx="19" fill="#231c38" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Exploded View Architecture Callout Pills -->
+          <div class="callout-pills" aria-live="polite">
+            <span class="callout-chip">01 · Anodized Acoustic Shell</span>
+            <span class="callout-chip">02 · 40mm Beryllium Dynamic Driver</span>
+            <span class="callout-chip">03 · Zero-Pressure Cloud Foam</span>
+          </div>
+
+          <!-- Bubbly Colorway Swatch Switcher -->
+          <div class="swatch-dock" role="radiogroup" aria-label="Headset Colorway">
+            <button
+              type="button"
+              class="swatch-btn active"
+              data-finish="violet"
+              style="background: linear-gradient(135deg, #8b5cf6, #ec4899);"
+              aria-label="Nebula Violet"
+              title="Nebula Violet"
+            ></button>
+            <button
+              type="button"
+              class="swatch-btn"
+              data-finish="silver"
+              style="background: linear-gradient(135deg, #f8fafc, #94a3b8);"
+              aria-label="Starlight Silver"
+              title="Starlight Silver"
+            ></button>
+            <button
+              type="button"
+              class="swatch-btn"
+              data-finish="mint"
+              style="background: linear-gradient(135deg, #34d399, #38bdf8);"
+              aria-label="Mint Aura"
+              title="Mint Aura"
+            ></button>
+            <button
+              type="button"
+              class="swatch-btn"
+              data-finish="midnight"
+              style="background: linear-gradient(135deg, #334155, #0f172a);"
+              aria-label="Midnight Obsidian"
+              title="Midnight Obsidian"
+            ></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         BENTO GRID: INTERACTIVE ACOUSTIC & HARDWARE DEMOS
+         ====================================================================== -->
+    <section class="section" id="acoustics">
+      <div class="container">
+        <div class="section-intro reveal">
+          <span class="eyebrow-pill">Interactive Sound Lab</span>
+          <h2 class="section-title">Feel the silence.<br />Shape every frequency.</h2>
+          <p class="section-desc">
+            Test Blaire Aura 2’s acoustic engine directly in your browser. Slide between ANC depths, pan spatial audio sources, sculpt EQ curves, and trigger HyperCharge.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- BENTO 1 (7 COLS): ACTIVE NOISE CANCELLATION & TRANSPARENCY SLIDER -->
+          <article class="bento-card span-7 reveal">
+            <div class="card-top">
+              <div class="card-header-flex">
+                <h3 class="card-title">Adaptive ANC &amp; Transparency</h3>
+                <div class="pill-segmented" role="group" aria-label="Ambient Environment">
+                  <button type="button" class="seg-btn active" data-env="plane">Airplane Cabin</button>
+                  <button type="button" class="seg-btn" data-env="cafe">Coffee Shop</button>
+                  <button type="button" class="seg-btn" data-env="rain">City Rain</button>
+                </div>
+              </div>
+              <p class="card-sub">
+                Dual beamforming mics sample ambient noise 48,000 times per second. Drag the slider from Deep Silence (-48dB) to Crystal Transparency.
+              </p>
+            </div>
+
+            <div class="anc-lab">
+              <div class="wave-display">
+                <span class="db-readout" id="ancReadout">Deep Silence · -48 dB</span>
+                <svg width="100%" height="100%" viewBox="0 0 600 135" preserveAspectRatio="none">
+                  <!-- Ambient Noise Wave -->
+                  <path id="ambientWavePath" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2" />
+                  <!-- Anti-Noise / Filtered Output Wave -->
+                  <path id="filteredWavePath" fill="none" stroke="url(#ringGrad)" stroke-width="3" stroke-linecap="round" />
+                </svg>
+              </div>
+
+              <div class="anc-slider-row">
+                <span style="font-size:12px; font-weight:700; color:var(--hw-band-light);">ANC (-48dB)</span>
+                <input
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="10"
+                  class="bubbly-range"
+                  id="ancSlider"
+                  aria-label="Noise Cancellation to Transparency Slider"
+                />
+                <span style="font-size:12px; font-weight:700; color:var(--text-secondary);">Transparency</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- BENTO 2 (5 COLS): SPATIAL AUDIO & HEAD-TRACKING PLAYGROUND -->
+          <article class="bento-card span-5 reveal" id="spatial">
+            <div class="card-top">
+              <div class="card-header-flex">
+                <h3 class="card-title">360° Spatial Soundstage</h3>
+                <span class="eyebrow-pill" style="margin:0;">Head-Tracked</span>
+              </div>
+              <p class="card-sub">
+                Click or drag anywhere on the soundstage radar to move your head orientation and watch virtual stems pan in real time.
+              </p>
+            </div>
+
+            <div class="spatial-radar" id="spatialRadar" role="application" aria-label="Interactive Spatial Audio Radar">
+              <div class="radar-ring" style="width: 90px; height: 90px;"></div>
+              <div class="radar-ring" style="width: 165px; height: 165px;"></div>
+              <div class="radar-ring" style="width: 240px; height: 240px;"></div>
+
+              <!-- Virtual Audio Stems -->
+              <div class="sound-node" data-x="50" data-y="18" style="left: 50%; top: 18%;">Vocals</div>
+              <div class="sound-node" data-x="18" data-y="52" style="left: 18%; top: 52%;">Synth Pad</div>
+              <div class="sound-node" data-x="82" data-y="52" style="left: 82%; top: 52%;">Strings</div>
+              <div class="sound-node" data-x="50" data-y="84" style="left: 50%; top: 84%;">Sub Bass</div>
+
+              <!-- Draggable Listener Puck -->
+              <div class="listener-puck" id="listenerPuck" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4">
+                  <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+                  <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+                </svg>
+              </div>
+
+              <div class="spatial-hint">Click or drag inside radar to orient listener</div>
+            </div>
+          </article>
+
+          <!-- BENTO 3 (5 COLS): CUSTOM EQ & TACTILE ACOUSTIC CURVE -->
+          <article class="bento-card span-5 reveal">
+            <div class="card-top">
+              <div class="card-header-flex">
+                <h3 class="card-title">Sculpted EQ Profiles</h3>
+              </div>
+              <p class="card-sub">
+                Switch studio-calibrated curves or tap any frequency band to boost harmonic warmth.
+              </p>
+            </div>
+
+            <div class="eq-box">
+              <div class="pill-segmented" role="group" aria-label="EQ Preset">
+                <button type="button" class="seg-btn active" data-eq="bubbly">Bubbly</button>
+                <button type="button" class="seg-btn" data-eq="bass">Deep Bass</button>
+                <button type="button" class="seg-btn" data-eq="vocal">Vocal</button>
+                <button type="button" class="seg-btn" data-eq="flat">Flat</button>
+              </div>
+
+              <svg class="eq-svg" viewBox="0 0 360 110">
+                <defs>
+                  <linearGradient id="eqFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.4" />
+                    <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <line x1="0" y1="55" x2="360" y2="55" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4" />
+                <path id="eqAreaPath" class="eq-path" fill="url(#eqFill)" d="M 10 38 C 70 30, 110 68, 180 62 C 250 56, 290 26, 350 32 L 350 105 L 10 105 Z" />
+                <path id="eqLinePath" class="eq-path" fill="none" stroke="url(#ringGrad)" stroke-width="3" stroke-linecap="round" d="M 10 38 C 70 30, 110 68, 180 62 C 250 56, 290 26, 350 32" />
+              </svg>
+
+              <div class="eq-bands">
+                <div class="eq-band-pill"><span>60Hz</span><strong id="bandSub">+4.5 dB</strong></div>
+                <div class="eq-band-pill"><span>250Hz</span><strong id="bandLow">-1.2 dB</strong></div>
+                <div class="eq-band-pill"><span>2kHz</span><strong id="bandMid">+2.0 dB</strong></div>
+                <div class="eq-band-pill"><span>12kHz</span><strong id="bandAir">+5.0 dB</strong></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- BENTO 4 (7 COLS): 48-HOUR HYPERCHARGE BATTERY CAPSULE -->
+          <article class="bento-card span-7 reveal">
+            <div class="card-top">
+              <div class="card-header-flex">
+                <h3 class="card-title">48-Hour HyperCharge Battery</h3>
+                <span class="eyebrow-pill" style="margin:0;">USB-C Lossless</span>
+              </div>
+              <p class="card-sub">
+                A 10-minute bubbly boost delivers 12 hours of Spatial Audio playback. Tap below to simulate a rapid HyperCharge pulse.
+              </p>
+            </div>
+
+            <div class="battery-lab">
+              <div class="battery-capsule" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="32" id="batteryProgress">
+                <div class="battery-liquid" id="batteryLiquid" style="width: 32%;"></div>
+                <div class="battery-overlay-text">
+                  <span id="batteryPercentText">32% Charged</span>
+                  <span id="batteryHoursText" style="font-family: var(--font-mono);">15.4 hrs playback</span>
+                </div>
+              </div>
+
+              <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                <button type="button" class="charge-btn" id="hyperChargeBtn" style="flex:1;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                  </svg>
+                  <span>Simulate 10-Min HyperCharge (+25%)</span>
+                </button>
+                <button type="button" class="explode-toggle-btn" id="resetBatteryBtn">Reset</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         INTERACTIVE CONFIGURATOR & TECH SPECS
+         ====================================================================== -->
+    <section class="section" id="configure" style="padding-top: 24px;">
+      <div class="container">
+        <div class="config-card reveal">
+          <div>
+            <span class="eyebrow-pill">Personalize Yours</span>
+            <h2 class="section-title" style="font-size: clamp(1.8rem, 3.4vw, 2.6rem);">
+              Configure your Blaire Aura 2
+            </h2>
+            <p class="section-desc">
+              Add complimentary laser engraving to the anodized aluminum yoke. Your selected finish above syncs automatically.
+            </p>
+
+            <div class="spec-pills">
+              <span class="spec-pill"><strong>248g</strong> Featherweight</span>
+              <span class="spec-pill"><strong>Bluetooth 5.4</strong> + LE Audio</span>
+              <span class="spec-pill"><strong>24-bit/192kHz</strong> USB-C DAC</span>
+              <span class="spec-pill"><strong>8-Mic</strong> Beamforming Array</span>
+            </div>
+
+            <label for="engravingInput" style="display:block; font-size:13px; font-weight:600; margin-bottom:8px; color:var(--text-secondary);">
+              Custom Yoke Engraving (Max 18 characters)
+            </label>
+            <input
+              type="text"
+              id="engravingInput"
+              class="engrave-input"
+              maxlength="18"
+              placeholder="e.g., STUDIO 01 · ALEX"
+            />
+          </div>
+
+          <div class="summary-box">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:14px; color:var(--text-secondary);">Selected Finish</span>
+              <strong id="summaryFinish" style="font-size:15px;">Nebula Violet</strong>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:14px; color:var(--text-secondary);">Carrying Case</span>
+              <strong style="font-size:15px;">Magnetic Cloud Shell Included</strong>
+            </div>
+
+            <div class="engraving-preview" id="engravingPreview">
+              BLAIRE AURA 2
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:baseline; padding-top:8px; border-top:1px solid var(--border-glass);">
+              <span style="font-size:14px; color:var(--text-secondary);">Total</span>
+              <strong style="font-size:26px; font-weight:800;">$349.00</strong>
+            </div>
+
+            <button type="button" class="charge-btn" id="reserveBtn">
+              Reserve Blaire Aura 2
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Blaire Acoustics Inc. · Engineered with pure CSS3 spring physics &amp; spatial sound.</p>
+    </div>
+  </footer>
+
+  <!-- Bubbly Toast Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       VANILLA JAVASCRIPT INTERACTIVITY ENGINE
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. BUBBLY TOAST HELPER
+         ---------------------------------------------------------------------- */
+      const toastStack = document.getElementById('toastStack');
+      function showToast(text) {
+        const el = document.createElement('div');
+        el.className = 'toast-pill';
+        el.textContent = text;
+        toastStack.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(10px) scale(0.92)';
+          el.style.transition = 'all 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 2400);
+      }
+
+      /* ----------------------------------------------------------------------
+         2. COLORWAY SWITCHER & EXPLODED VIEW + 3D HEADSET TILT
+         ---------------------------------------------------------------------- */
+      const finishes = {
+        violet: {
+          name: 'Nebula Violet',
+          primary: '#8b5cf6',
+          secondary: '#ec4899',
+          glow: 'rgba(139, 92, 246, 0.36)',
+          shellTop: '#3b2d63',
+          shellBot: '#19132b',
+          bandLight: '#c4b5fd',
+          bandDark: '#5b21b6',
+          cushion: '#231c38'
+        },
+        silver: {
+          name: 'Starlight Silver',
+          primary: '#cbd5e1',
+          secondary: '#38bdf8',
+          glow: 'rgba(148, 163, 184, 0.32)',
+          shellTop: '#e2e8f0',
+          shellBot: '#64748b',
+          bandLight: '#ffffff',
+          bandDark: '#94a3b8',
+          cushion: '#334155'
+        },
+        mint: {
+          name: 'Mint Aura',
+          primary: '#10b981',
+          secondary: '#38bdf8',
+          glow: 'rgba(16, 185, 129, 0.34)',
+          shellTop: '#134e4a',
+          shellBot: '#062c29',
+          bandLight: '#6ee7b7',
+          bandDark: '#047857',
+          cushion: '#0f3d39'
+        },
+        midnight: {
+          name: 'Midnight Obsidian',
+          primary: '#6366f1',
+          secondary: '#94a3b8',
+          glow: 'rgba(99, 102, 241, 0.28)',
+          shellTop: '#272936',
+          shellBot: '#0c0d12',
+          bandLight: '#94a3b8',
+          bandDark: '#1e202b',
+          cushion: '#171923'
+        }
+      };
+
+      const root = document.documentElement;
+      const activeFinishName = document.getElementById('activeFinishName');
+      const summaryFinish = document.getElementById('summaryFinish');
+
+      function applyFinish(key) {
+        const f = finishes[key];
+        if (!f) return;
+
+        root.style.setProperty('--hw-primary', f.primary);
+        root.style.setProperty('--hw-secondary', f.secondary);
+        root.style.setProperty('--hw-glow', f.glow);
+        root.style.setProperty('--hw-band-light', f.bandLight);
+
+        // Update SVG Gradient Stops smoothly
+        document.getElementById('stopBand1').setAttribute('stop-color', f.bandDark);
+        document.getElementById('stopBand2').setAttribute('stop-color', f.bandLight);
+        document.getElementById('stopBand3').setAttribute('stop-color', f.bandDark);
+
+        document.getElementById('stopShellTop').setAttribute('stop-color', f.shellTop);
+        document.getElementById('stopShellBot').setAttribute('stop-color', f.shellBot);
+
+        document.getElementById('stopRing1').setAttribute('stop-color', f.primary);
+        document.getElementById('stopRing2').setAttribute('stop-color', f.secondary);
+
+        document.getElementById('headCushion').setAttribute('stroke', f.cushion);
+        document.getElementById('leftCushionRect').setAttribute('fill', f.cushion);
+        document.getElementById('rightCushionRect').setAttribute('fill', f.cushion);
+
+        activeFinishName.textContent = f.name;
+        summaryFinish.textContent = f.name;
+      }
+
+      document.querySelectorAll('.swatch-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.swatch-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const key = btn.getAttribute('data-finish');
+          applyFinish(key);
+          showToast(`Finish switched to ${finishes[key].name}`);
+        });
+      });
+
+      // Exploded Acoustic Layers Toggle
+      const headsetStage = document.getElementById('headsetStage');
+      const explodeBtn = document.getElementById('explodeBtn');
+      const explodeBtnLabel = document.getElementById('explodeBtnLabel');
+
+      explodeBtn.addEventListener('click', () => {
+        const isExploded = headsetStage.classList.toggle('exploded');
+        explodeBtn.classList.toggle('active', isExploded);
+        explodeBtnLabel.textContent = isExploded ? 'Assemble Headset' : 'Explode Acoustic Layers';
+        showToast(isExploded ? 'Exploded view: inspecting 40mm Beryllium drivers' : 'Headset assembled');
+      });
+
+      // Interactive 3D Pointer Tilt on Headset Canvas
+      const tiltZone = document.getElementById('headsetTiltZone');
+      const headsetSvg = document.getElementById('headsetSvg');
+
+      tiltZone.addEventListener('mousemove', (e) => {
+        const rect = tiltZone.getBoundingClientRect();
+        const normX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        const normY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        headsetSvg.style.transform = `rotateY(${normX * 16}deg) rotateX(${-normY * 12}deg)`;
+      });
+
+      tiltZone.addEventListener('mouseleave', () => {
+        headsetSvg.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      });
+
+      /* ----------------------------------------------------------------------
+         3. LIVE ANC & TRANSPARENCY WAVEFORM VISUALIZER
+         ---------------------------------------------------------------------- */
+      const ancSlider = document.getElementById('ancSlider');
+      const ancReadout = document.getElementById('ancReadout');
+      const ambientWavePath = document.getElementById('ambientWavePath');
+      const filteredWavePath = document.getElementById('filteredWavePath');
+
+      let currentEnv = 'plane';
+      let wavePhase = 0;
+
+      const envParams = {
+        plane: { freq: 0.035, amp: 38, label: 'Cabin Hum' },
+        cafe:  { freq: 0.065, amp: 32, label: 'Chatter' },
+        rain:  { freq: 0.11,  amp: 28, label: 'Rainfall' }
+      };
+
+      document.querySelectorAll('[data-env]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-env]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentEnv = btn.getAttribute('data-env');
+        });
+      });
+
+      ancSlider.addEventListener('input', () => {
+        const val = Number(ancSlider.value);
+        if (val < 35) {
+          const db = Math.round(-48 + (val / 35) * 20);
+          ancReadout.textContent = `Deep Silence · ${db} dB`;
+        } else if (val < 70) {
+          ancReadout.textContent = `Adaptive Aura · Balanced`;
+        } else {
+          ancReadout.textContent = `Crystal Transparency · +${Math.round((val - 70) / 3)} dB`;
+        }
+      });
+
+      function animateWaves() {
+        wavePhase += 0.08;
+        const sliderVal = Number(ancSlider.value) / 100; // 0 = full ANC, 1 = full Transparency
+        const env = envParams[currentEnv];
+        const midY = 67.5;
+
+        let ambD = `M 0 ${midY}`;
+        let filtD = `M 0 ${midY}`;
+
+        for (let x = 0; x <= 600; x += 12) {
+          const rawNoise = Math.sin(x * env.freq + wavePhase) * env.amp + Math.cos(x * env.freq * 1.9 - wavePhase) * (env.amp * 0.35);
+          const ambY = midY + rawNoise;
+
+          // Filtered wave scales from near-flat (-48dB) to amplified transparency
+          const passFactor = 0.06 + sliderVal * 1.15;
+          const filtY = midY + rawNoise * passFactor;
+
+          ambD += ` L ${x} ${ambY.toFixed(1)}`;
+          filtD += ` L ${x} ${filtY.toFixed(1)}`;
+        }
+
+        ambientWavePath.setAttribute('d', ambD);
+        filteredWavePath.setAttribute('d', filtD);
+        requestAnimationFrame(animateWaves);
+      }
+      requestAnimationFrame(animateWaves);
+
+      /* ----------------------------------------------------------------------
+         4. SPATIAL AUDIO & HEAD-TRACKING RADAR PLAYGROUND
+         ---------------------------------------------------------------------- */
+      const spatialRadar = document.getElementById('spatialRadar');
+      const listenerPuck = document.getElementById('listenerPuck');
+      const soundNodes = document.querySelectorAll('.sound-node');
+      let isDraggingRadar = false;
+
+      function updateSpatialListener(clientX, clientY) {
+        const rect = spatialRadar.getBoundingClientRect();
+        const pctX = Math.max(12, Math.min(88, ((clientX - rect.left) / rect.width) * 100));
+        const pctY = Math.max(14, Math.min(86, ((clientY - rect.top) / rect.height) * 100));
+
+        listenerPuck.style.left = `${pctX}%`;
+        listenerPuck.style.top = `${pctY}%`;
+
+        soundNodes.forEach(node => {
+          const nx = Number(node.getAttribute('data-x'));
+          const ny = Number(node.getAttribute('data-y'));
+          const dist = Math.hypot(pctX - nx, pctY - ny);
+          const proximity = Math.max(0.85, 1.35 - dist / 95);
+          node.style.transform = `translate(-50%, -50%) scale(${proximity.toFixed(2)})`;
+          node.style.borderColor = dist < 35 ? '#ffffff' : 'rgba(255,255,255,0.22)';
+        });
+      }
+
+      spatialRadar.addEventListener('mousedown', (e) => {
+        isDraggingRadar = true;
+        updateSpatialListener(e.clientX, e.clientY);
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (isDraggingRadar) updateSpatialListener(e.clientX, e.clientY);
+      });
+      window.addEventListener('mouseup', () => {
+        isDraggingRadar = false;
+      });
+      spatialRadar.addEventListener('touchstart', (e) => {
+        const t = e.touches[0];
+        updateSpatialListener(t.clientX, t.clientY);
+      }, { passive: true });
+
+      /* ----------------------------------------------------------------------
+         5. CUSTOM EQ PROFILE MORPHER
+         ---------------------------------------------------------------------- */
+      const eqPresets = {
+        bubbly: {
+          line: 'M 10 38 C 70 30, 110 68, 180 62 C 250 56, 290 26, 350 32',
+          area: 'M 10 38 C 70 30, 110 68, 180 62 C 250 56, 290 26, 350 32 L 350 105 L 10 105 Z',
+          bands: ['+4.5 dB', '-1.2 dB', '+2.0 dB', '+5.0 dB']
+        },
+        bass: {
+          line: 'M 10 20 C 70 18, 120 55, 180 60 C 240 65, 290 58, 350 52',
+          area: 'M 10 20 C 70 18, 120 55, 180 60 C 240 65, 290 58, 350 52 L 350 105 L 10 105 Z',
+          bands: ['+7.5 dB', '+3.0 dB', '-0.5 dB', '+0.8 dB']
+        },
+        vocal: {
+          line: 'M 10 66 C 70 62, 120 34, 180 26 C 240 22, 290 38, 350 44',
+          area: 'M 10 66 C 70 62, 120 34, 180 26 C 240 22, 290 38, 350 44 L 350 105 L 10 105 Z',
+          bands: ['-1.5 dB', '+1.0 dB', '+5.8 dB', '+3.2 dB']
+        },
+        flat: {
+          line: 'M 10 55 C 90 55, 140 55, 180 55 C 240 55, 290 55, 350 55',
+          area: 'M 10 55 C 90 55, 140 55, 180 55 C 240 55, 290 55, 350 55 L 350 105 L 10 105 Z',
+          bands: ['0.0 dB', '0.0 dB', '0.0 dB', '0.0 dB']
+        }
+      };
+
+      const eqLinePath = document.getElementById('eqLinePath');
+      const eqAreaPath = document.getElementById('eqAreaPath');
+
+      document.querySelectorAll('[data-eq]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-eq]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const preset = eqPresets[btn.getAttribute('data-eq')];
+          eqLinePath.setAttribute('d', preset.line);
+          eqAreaPath.setAttribute('d', preset.area);
+          document.getElementById('bandSub').textContent = preset.bands[0];
+          document.getElementById('bandLow').textContent = preset.bands[1];
+          document.getElementById('bandMid').textContent = preset.bands[2];
+          document.getElementById('bandAir').textContent = preset.bands[3];
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         6. 48-HOUR HYPERCHARGE LIQUID BATTERY SIMULATOR
+         ---------------------------------------------------------------------- */
+      let chargePct = 32;
+      const batteryLiquid = document.getElementById('batteryLiquid');
+      const batteryPercentText = document.getElementById('batteryPercentText');
+      const batteryHoursText = document.getElementById('batteryHoursText');
+      const batteryProgress = document.getElementById('batteryProgress');
+
+      function updateBatteryUI() {
+        batteryLiquid.style.width = `${chargePct}%`;
+        batteryPercentText.textContent = `${chargePct}% Charged`;
+        batteryHoursText.textContent = `${((chargePct / 100) * 48).toFixed(1)} hrs playback`;
+        batteryProgress.setAttribute('aria-valuenow', chargePct);
+      }
+
+      document.getElementById('hyperChargeBtn').addEventListener('click', () => {
+        chargePct = chargePct >= 100 ? 100 : Math.min(100, chargePct + 25);
+        updateBatteryUI();
+        showToast(chargePct === 100 ? 'Fully charged! 48.0 hours ready' : 'HyperCharge pulse: +12 hours added');
+      });
+
+      document.getElementById('resetBatteryBtn').addEventListener('click', () => {
+        chargePct = 32;
+        updateBatteryUI();
+      });
+
+      /* ----------------------------------------------------------------------
+         7. LIVE ENGRAVING & PRE-ORDER CONFIGURATOR
+         ---------------------------------------------------------------------- */
+      const engravingInput = document.getElementById('engravingInput');
+      const engravingPreview = document.getElementById('engravingPreview');
+
+      engravingInput.addEventListener('input', () => {
+        const val = engravingInput.value.trim();
+        engravingPreview.textContent = val ? val.toUpperCase() : 'BLAIRE AURA 2';
+      });
+
+      document.getElementById('reserveBtn').addEventListener('click', () => {
+        showToast(`Reserved Blaire Aura 2 (${summaryFinish.textContent})!`);
+      });
+
+      /* ----------------------------------------------------------------------
+         8. SCROLL-TRIGGERED REVEALS & TOP PROGRESS BAR
+         ---------------------------------------------------------------------- */
+      const scrollProgress = document.getElementById('scrollProgress');
+      window.addEventListener('scroll', () => {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+        scrollProgress.style.width = `${pct}%`;
+      }, { passive: true });
+
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach((el, idx) => {
+        el.style.transitionDelay = `${Math.min(idx * 65, 260)}ms`;
+        revealObserver.observe(el);
+      });
+    })();
+  </script>
+</body>
+</html>
